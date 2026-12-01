@@ -177,6 +177,8 @@ Tools already integrated:
 - ESMini
 - GTGen Simulator (via gtgen_cli)
 - OscSimulator
+- AVL Scenario Designer (`--tool ScenarioDesigner`, `--toolpath` to `sdt_python` in the
+  `bin` directory of the installation; needs a Scenario Designer license)
 
 To integrate a custom tool without modifying this repository:
 

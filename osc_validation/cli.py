@@ -31,7 +31,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         required=True,
         metavar="TOOL",
         help=(
-            "Tool to validate. Built-in tools: ESMini, GTGen, OscSimulator. "
+            "Tool to validate. Built-in tools: ESMini, GTGen, OscSimulator, "
+            "ScenarioDesigner. "
             "Other tools require --tool-wrapper-module."
         ),
     )

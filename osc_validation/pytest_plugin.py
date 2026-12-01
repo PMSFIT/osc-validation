@@ -39,6 +39,7 @@ from osc_validation.test_profile import load_test_profile
 from osc_validation.tools.esmini import ESMini
 from osc_validation.tools.gtgen_cli import GTGen_Simulator
 from osc_validation.tools.osc_simulator import OscSimulator
+from osc_validation.tools.scenario_designer import ScenarioDesigner
 
 OMEGA_PRIME_OSI_370_RULESET_URL = "https://raw.githubusercontent.com/thomassedlmayer/omega-prime/7ed09192ffeaa12bfab04281d17a5b5dc2702197/docs/osirules/omega-prime-osi_3-7-0.yml"
 
@@ -65,6 +66,8 @@ def _make_tool(config):
         return GTGen_Simulator(toolpath)
     elif tool_name == "OscSimulator":
         return OscSimulator(toolpath)
+    elif tool_name == "ScenarioDesigner":
+        return ScenarioDesigner(toolpath)
     raise UnknownToolError(f"Unknown tool: {tool_name}")
 
 
@@ -144,7 +147,8 @@ def pytest_addoption(parser):
         action="store",
         metavar="TOOL",
         help=(
-            "Tool to validate. Built-in tools: ESMini, GTGen, OscSimulator. "
+            "Tool to validate. Built-in tools: ESMini, GTGen, OscSimulator, "
+            "ScenarioDesigner. "
             "Other tools require --tool-wrapper-module"
         ),
     )
