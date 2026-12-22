@@ -57,6 +57,23 @@ def test_make_tool_uses_builtin_dispatch(monkeypatch):
     assert tool.tool_path == Path("C:/tools/esmini.exe")
 
 
+def test_make_tool_dispatches_scenario_designer(monkeypatch):
+    monkeypatch.setattr(plugin, "ScenarioDesigner", FakeBuiltInTool)
+
+    tool = plugin._make_tool(
+        FakeConfig(
+            **{
+                "--tool": "ScenarioDesigner",
+                "--toolpath": "C:/AVL/SDT/R2026.2/053/bin/sdt_python.exe",
+                "--tool-wrapper-module": None,
+            }
+        )
+    )
+
+    assert isinstance(tool, FakeBuiltInTool)
+    assert tool.tool_path == Path("C:/AVL/SDT/R2026.2/053/bin/sdt_python.exe")
+
+
 def test_make_tool_loads_custom_wrapper_by_import_name(monkeypatch):
     class CustomTool:
         def __init__(self, toolpath):
